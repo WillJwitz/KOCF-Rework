@@ -1,3 +1,4 @@
+import json
 from flask import Flask, jsonify
 import requests
 from bs4 import BeautifulSoup
@@ -5,6 +6,7 @@ from bs4 import BeautifulSoup
 
 app = Flask(__name__)
 ARCHIVE_URL = "https://archive.kocf.org/"
+
 
 def scrape_audio_entries():
     resp = requests.get(ARCHIVE_URL, timeout=20)
@@ -58,6 +60,25 @@ def get_audio():
             "error": str(e)
         }), 500
 
+@app.route("/api/live")
+def get_live():
+    resp = requests.get(ARCHIVE_URL, timeout=20)
+    resp.raise_for_status()
+
+    soup = BeautifulSoup(resp.text, "lxml")
+
+    button = soup.find("button", class_="onair_button")
+
+    if not button:
+        return jsonify({"error": "Live stream button not found"}), 404
+
+    live_data = {
+        "title": button.get("title"),
+        "url": button.get("mp3")
+    }
+
+    return jsonify(live_data)
 
 if __name__ == "__main__":
+
     app.run(debug=True)
