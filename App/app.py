@@ -6,6 +6,20 @@ from bs4 import BeautifulSoup
 
 app = Flask(__name__)
 ARCHIVE_URL = "https://archive.kocf.org/"
+CATEGORIES = {
+    0:  "All Categories",
+    2:  "Political Talk",
+    3:  "Local Public Affairs",
+    4:  "Local Music",
+    5:  "Syndicated Music",
+    6:  "News Program",
+    7:  "Syndicated Program",
+    8:  "Community Access",
+    9:  "Local Public Affairs carried Nationally",
+    10: "Local Public Affairs (En Espanol)",
+    11: "Music Mix",
+    12: "Comedy & Satire"
+}
 
 
 def scrape_audio_entries():
